@@ -1,0 +1,130 @@
+{
+  "summary": [
+    {
+      "season": 2024,
+      "pool": 100,
+      "strategy": "safest",
+      "weeks": 18.0,
+      "picks_won": 13.0,
+      "first_loss_week": 1.0,
+      "mean_win_prob": 0.775152508262537,
+      "mean_actual_share_of_pick": 25.632819810555553,
+      "mean_equity_actual_shares": 1.0233539410926127,
+      "mean_realised": 1.0965662360131874
+    },
+    {
+      "season": 2024,
+      "pool": 100,
+      "strategy": "tool",
+      "weeks": 18.0,
+      "picks_won": 14.0,
+      "first_loss_week": 2.0,
+      "mean_win_prob": 0.7620252556153118,
+      "mean_actual_share_of_pick": 19.39081716033333,
+      "mean_equity_actual_shares": 1.0449020670269737,
+      "mean_realised": 1.0001817938919704
+    },
+    {
+      "season": 2024,
+      "pool": 10000,
+      "strategy": "safest",
+      "weeks": 18.0,
+      "picks_won": 13.0,
+      "first_loss_week": 1.0,
+      "mean_win_prob": 0.775152508262537,
+      "mean_actual_share_of_pick": 25.632819810555553,
+      "mean_equity_actual_shares": 1.023196934598295,
+      "mean_realised": 1.112970934866932
+    },
+    {
+      "season": 2024,
+      "pool": 10000,
+      "strategy": "tool",
+      "weeks": 18.0,
+      "picks_won": 14.0,
+      "first_loss_week": 2.0,
+      "mean_win_prob": 0.7620252556153118,
+      "mean_actual_share_of_pick": 19.39081716033333,
+      "mean_equity_actual_shares": 1.0448070980161042,
+      "mean_realised": 1.0037788212641767
+    },
+    {
+      "season": 2025,
+      "pool": 100,
+      "strategy": "safest",
+      "weeks": 11.0,
+      "picks_won": 10.0,
+      "first_loss_week": 5.0,
+      "mean_win_prob": 0.8349358010137251,
+      "mean_actual_share_of_pick": 30.34366123272728,
+      "mean_equity_actual_shares": 1.0627571673851284,
+      "mean_realised": 1.1555829590188182
+    },
+    {
+      "season": 2025,
+      "pool": 100,
+      "strategy": "tool",
+      "weeks": 11.0,
+      "picks_won": 11.0,
+      "first_loss_week": NaN,
+      "mean_win_prob": 0.8404125004155975,
+      "mean_actual_share_of_pick": 30.022738298818187,
+      "mean_equity_actual_shares": 1.078313777359288,
+      "mean_realised": 1.330126179411052
+    },
+    {
+      "season": 2025,
+      "pool": 10000,
+      "strategy": "safest",
+      "weeks": 11.0,
+      "picks_won": 10.0,
+      "first_loss_week": 5.0,
+      "mean_win_prob": 0.8349358010137251,
+      "mean_actual_share_of_pick": 30.34366123272728,
+      "mean_equity_actual_shares": 1.0628775127376402,
+      "mean_realised": 1.159377360460465
+    },
+    {
+      "season": 2025,
+      "pool": 10000,
+      "strategy": "tool",
+      "weeks": 11.0,
+      "picks_won": 11.0,
+      "first_loss_week": NaN,
+      "mean_win_prob": 0.8404125004155975,
+      "mean_actual_share_of_pick": 30.022738298818187,
+      "mean_equity_actual_shares": 1.0783844345425564,
+      "mean_realised": 1.3355412452997377
+    }
+  ],
+  "paired_tool_minus_safest": [
+    {
+      "season": 2024,
+      "pool": 100,
+      "mean": 0.021548125934361333,
+      "se": 0.020601254994356614,
+      "weeks_different": 12
+    },
+    {
+      "season": 2024,
+      "pool": 10000,
+      "mean": 0.021610163417809154,
+      "se": 0.020744118763029302,
+      "weeks_different": 12
+    },
+    {
+      "season": 2025,
+      "pool": 100,
+      "mean": 0.015556609974159722,
+      "se": 0.011112455779189087,
+      "weeks_different": 4
+    },
+    {
+      "season": 2025,
+      "pool": 10000,
+      "mean": 0.015506921804916135,
+      "se": 0.01114329567133567,
+      "weeks_different": 4
+    }
+  ]
+}

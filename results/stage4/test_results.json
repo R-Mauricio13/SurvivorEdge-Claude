@@ -1,0 +1,515 @@
+{
+  "frozen_model": {
+    "model": "softmax[se] ~ win_prob + prior_usage + win_prob_rank",
+    "features": [
+      "win_prob",
+      "prior_usage",
+      "win_prob_rank"
+    ],
+    "loss": "se",
+    "coef_standardized": [
+      1.9241927389227411,
+      -0.7059438103138456,
+      -0.7399015716134713
+    ],
+    "scale": [
+      0.19146972270294615,
+      30.012903917432784,
+      8.814666623882468
+    ],
+    "coef_original_scale": {
+      "coef_win_prob": 10.04959275941508,
+      "coef_prior_usage": -0.023521343094821394,
+      "coef_win_prob_rank": -0.08393982474717547
+    },
+    "converged": true,
+    "trained_on": "data/processed/train.csv",
+    "train_sha256": "f291d509522077dbcdb68943b44f3fcf3f876cd358e958adcee7481a97c09585"
+  },
+  "tests": {
+    "test_2024": {
+      "frozen": {
+        "rmse": 3.7106526680210448,
+        "rmse_top3": 9.298619630243874,
+        "mae": 1.665819895000469,
+        "n_rows": 544,
+        "n_weeks": 18,
+        "delta_vs_baseline_ci95": [
+          -2.7076288811139677,
+          -1.1631016989701881
+        ]
+      },
+      "file_only_features_match_raw_history": true,
+      "baseline (row 0)": {
+        "rmse": 5.657759154148392,
+        "rmse_top3": 16.327604638525834,
+        "mae": 2.956227374553328,
+        "n_rows": 544,
+        "n_weeks": 18
+      },
+      "stage 2 selected (row 18)": {
+        "rmse": 4.015178467708943,
+        "rmse_top3": 11.131682589174694,
+        "mae": 1.9712200295573405,
+        "n_rows": 544,
+        "n_weeks": 18
+      },
+      "equal shares (context)": {
+        "rmse": 7.151731943342519,
+        "rmse_top3": 20.656936075099452,
+        "mae": 4.4325406942967165,
+        "n_rows": 544,
+        "n_weeks": 18
+      },
+      "by_rank": [
+        {
+          "group": "1st",
+          "rows": 18,
+          "mean_error": -5.6322215519744,
+          "rmse": 10.797537225953782,
+          "share_of_sq_error": 0.2801705071990723
+        },
+        {
+          "group": "2nd-3rd",
+          "rows": 36,
+          "mean_error": -2.8678390014802053,
+          "rmse": 8.450034643065447,
+          "share_of_sq_error": 0.34317842037881596
+        },
+        {
+          "group": "4th-8th",
+          "rows": 90,
+          "mean_error": 1.0613850203348787,
+          "rmse": 5.153687803262938,
+          "share_of_sq_error": 0.3191385105822002
+        },
+        {
+          "group": "9th+",
+          "rows": 400,
+          "mean_error": 0.27274385032411885,
+          "rmse": 1.0377700082623265,
+          "share_of_sq_error": 0.05751256183991147
+        }
+      ],
+      "per_week": [
+        {
+          "season": 2024,
+          "week": 1,
+          "rmse": 3.4940711157840973,
+          "rmse_top3": 9.783269362222216,
+          "actual_top": "CIN",
+          "actual_top_pct": 42.05794206,
+          "pred_for_actual_top": 25.776718071276193,
+          "predicted_top": "CIN",
+          "predicted_top_pct": 25.776718071276193,
+          "top_match": true
+        },
+        {
+          "season": 2024,
+          "week": 2,
+          "rmse": 5.2204552790090455,
+          "rmse_top3": 13.522405655723032,
+          "actual_top": "BAL",
+          "actual_top_pct": 29.34131737,
+          "pred_for_actual_top": 26.666274401636358,
+          "predicted_top": "BAL",
+          "predicted_top_pct": 26.666274401636358,
+          "top_match": true
+        },
+        {
+          "season": 2024,
+          "week": 3,
+          "rmse": 5.126590055294843,
+          "rmse_top3": 14.210960469468324,
+          "actual_top": "TB",
+          "actual_top_pct": 30.04975124,
+          "pred_for_actual_top": 9.88256536880701,
+          "predicted_top": "NYJ",
+          "predicted_top_pct": 17.011835873457837,
+          "top_match": false
+        },
+        {
+          "season": 2024,
+          "week": 4,
+          "rmse": 2.7479712617901004,
+          "rmse_top3": 4.46309249517452,
+          "actual_top": "SF",
+          "actual_top_pct": 28.17182817,
+          "pred_for_actual_top": 32.271709788767886,
+          "predicted_top": "SF",
+          "predicted_top_pct": 32.271709788767886,
+          "top_match": true
+        },
+        {
+          "season": 2024,
+          "week": 5,
+          "rmse": 4.732385197482735,
+          "rmse_top3": 11.863514102446423,
+          "actual_top": "SEA",
+          "actual_top_pct": 40.47856431,
+          "pred_for_actual_top": 22.2448175783471,
+          "predicted_top": "SEA",
+          "predicted_top_pct": 22.2448175783471,
+          "top_match": true
+        },
+        {
+          "season": 2024,
+          "week": 6,
+          "rmse": 3.3919374401089386,
+          "rmse_top3": 8.447092393642315,
+          "actual_top": "PHI",
+          "actual_top_pct": 33.69890329,
+          "pred_for_actual_top": 36.10965287965343,
+          "predicted_top": "PHI",
+          "predicted_top_pct": 36.10965287965343,
+          "top_match": true
+        },
+        {
+          "season": 2024,
+          "week": 7,
+          "rmse": 3.165472889929646,
+          "rmse_top3": 7.549074909367889,
+          "actual_top": "BUF",
+          "actual_top_pct": 34.03193613,
+          "pred_for_actual_top": 25.28897260536539,
+          "predicted_top": "WAS",
+          "predicted_top_pct": 27.201839478733675,
+          "top_match": false
+        },
+        {
+          "season": 2024,
+          "week": 8,
+          "rmse": 2.8850048208826533,
+          "rmse_top3": 7.790754805412026,
+          "actual_top": "DET",
+          "actual_top_pct": 35.2,
+          "pred_for_actual_top": 32.349208899566904,
+          "predicted_top": "DET",
+          "predicted_top_pct": 32.349208899566904,
+          "top_match": true
+        },
+        {
+          "season": 2024,
+          "week": 9,
+          "rmse": 5.352816200344423,
+          "rmse_top3": 11.291533748064625,
+          "actual_top": "PHI",
+          "actual_top_pct": 22.82282282,
+          "pred_for_actual_top": 7.427603291593663,
+          "predicted_top": "KC",
+          "predicted_top_pct": 26.06397866496708,
+          "top_match": false
+        },
+        {
+          "season": 2024,
+          "week": 10,
+          "rmse": 4.124665202396849,
+          "rmse_top3": 10.512780864864563,
+          "actual_top": "LAC",
+          "actual_top_pct": 31.0,
+          "pred_for_actual_top": 16.16738105092752,
+          "predicted_top": "KC",
+          "predicted_top_pct": 19.652859408549265,
+          "top_match": false
+        },
+        {
+          "season": 2024,
+          "week": 11,
+          "rmse": 1.356904681380211,
+          "rmse_top3": 3.556074414704665,
+          "actual_top": "MIA",
+          "actual_top_pct": 32.33233233,
+          "pred_for_actual_top": 30.62871705099654,
+          "predicted_top": "DET",
+          "predicted_top_pct": 33.23255378254423,
+          "top_match": false
+        },
+        {
+          "season": 2024,
+          "week": 12,
+          "rmse": 3.6219972882846165,
+          "rmse_top3": 9.053897849691948,
+          "actual_top": "KC",
+          "actual_top_pct": 25.32532533,
+          "pred_for_actual_top": 33.705147236443075,
+          "predicted_top": "KC",
+          "predicted_top_pct": 33.705147236443075,
+          "top_match": true
+        },
+        {
+          "season": 2024,
+          "week": 13,
+          "rmse": 4.672414173800177,
+          "rmse_top3": 14.271211893155723,
+          "actual_top": "TB",
+          "actual_top_pct": 23.22322322,
+          "pred_for_actual_top": 8.51549863591763,
+          "predicted_top": "KC",
+          "predicted_top_pct": 32.81720664882938,
+          "top_match": false
+        },
+        {
+          "season": 2024,
+          "week": 14,
+          "rmse": 3.2743876705474957,
+          "rmse_top3": 8.724320305463184,
+          "actual_top": "PHI",
+          "actual_top_pct": 23.74749499,
+          "pred_for_actual_top": 31.52682115546255,
+          "predicted_top": "PHI",
+          "predicted_top_pct": 31.52682115546255,
+          "top_match": true
+        },
+        {
+          "season": 2024,
+          "week": 15,
+          "rmse": 3.1551872900129423,
+          "rmse_top3": 5.850483710548898,
+          "actual_top": "BAL",
+          "actual_top_pct": 43.8,
+          "pred_for_actual_top": 39.93382734891847,
+          "predicted_top": "BAL",
+          "predicted_top_pct": 39.93382734891847,
+          "top_match": true
+        },
+        {
+          "season": 2024,
+          "week": 16,
+          "rmse": 1.6862928166528135,
+          "rmse_top3": 4.210398821381854,
+          "actual_top": "GB",
+          "actual_top_pct": 35.96403596,
+          "pred_for_actual_top": 41.84980832679066,
+          "predicted_top": "GB",
+          "predicted_top_pct": 41.84980832679066,
+          "top_match": true
+        },
+        {
+          "season": 2024,
+          "week": 17,
+          "rmse": 1.8432109433631128,
+          "rmse_top3": 3.4405173383704075,
+          "actual_top": "IND",
+          "actual_top_pct": 39.06093906,
+          "pred_for_actual_top": 39.672879416008286,
+          "predicted_top": "IND",
+          "predicted_top_pct": 39.672879416008286,
+          "top_match": true
+        },
+        {
+          "season": 2024,
+          "week": 18,
+          "rmse": 3.5552131236025515,
+          "rmse_top3": 7.066023814957212,
+          "actual_top": "ATL",
+          "actual_top_pct": 21.57842158,
+          "pred_for_actual_top": 10.48724681798213,
+          "predicted_top": "DEN",
+          "predicted_top_pct": 21.704160963185977,
+          "top_match": false
+        }
+      ],
+      "top_pick_match_rate": 0.6111111111111112
+    },
+    "test_2025": {
+      "frozen": {
+        "rmse": 3.337868627003859,
+        "rmse_top3": 9.359318481823381,
+        "mae": 1.450189773162473,
+        "n_rows": 328,
+        "n_weeks": 11,
+        "delta_vs_baseline_ci95": [
+          -3.973602706869371,
+          -2.097107036964387
+        ]
+      },
+      "file_only_features_match_raw_history": true,
+      "baseline (row 0)": {
+        "rmse": 6.344576731867045,
+        "rmse_top3": 18.270362270404796,
+        "mae": 3.3581246518864947,
+        "n_rows": 328,
+        "n_weeks": 11
+      },
+      "stage 2 selected (row 18)": {
+        "rmse": 3.9320692242676705,
+        "rmse_top3": 11.013269157168136,
+        "mae": 1.9162907413095254,
+        "n_rows": 328,
+        "n_weeks": 11
+      },
+      "equal shares (context)": {
+        "rmse": 7.965448470142921,
+        "rmse_top3": 23.108628039588123,
+        "mae": 4.801433347372868,
+        "n_rows": 328,
+        "n_weeks": 11
+      },
+      "by_rank": [
+        {
+          "group": "1st",
+          "rows": 11,
+          "mean_error": -3.906232667404777,
+          "rmse": 11.659535571646872,
+          "share_of_sq_error": 0.4092068224173807
+        },
+        {
+          "group": "2nd-3rd",
+          "rows": 22,
+          "mean_error": -4.512364889299857,
+          "rmse": 7.963848240207223,
+          "share_of_sq_error": 0.381817921320004
+        },
+        {
+          "group": "4th-8th",
+          "rows": 55,
+          "mean_error": 1.4035676725253103,
+          "rmse": 3.4475986028585943,
+          "share_of_sq_error": 0.17888905041448547
+        },
+        {
+          "group": "9th+",
+          "rows": 240,
+          "mean_error": 0.2710181872193222,
+          "rmse": 0.6768372493948116,
+          "share_of_sq_error": 0.030086205848129852
+        }
+      ],
+      "per_week": [
+        {
+          "season": 2025,
+          "week": 1,
+          "rmse": 2.701276033341435,
+          "rmse_top3": 5.427331229581517,
+          "actual_top": "DEN",
+          "actual_top_pct": 33.36673347,
+          "pred_for_actual_top": 28.367344037068438,
+          "predicted_top": "DEN",
+          "predicted_top_pct": 28.367344037068438,
+          "top_match": true
+        },
+        {
+          "season": 2025,
+          "week": 2,
+          "rmse": 4.848204332844207,
+          "rmse_top3": 15.08154206752567,
+          "actual_top": "BAL",
+          "actual_top_pct": 30.8,
+          "pred_for_actual_top": 49.06067945876661,
+          "predicted_top": "BAL",
+          "predicted_top_pct": 49.06067945876661,
+          "top_match": true
+        },
+        {
+          "season": 2025,
+          "week": 3,
+          "rmse": 3.2094955065760087,
+          "rmse_top3": 9.75811755777554,
+          "actual_top": "SEA",
+          "actual_top_pct": 25.3507014,
+          "pred_for_actual_top": 12.372814255728416,
+          "predicted_top": "BUF",
+          "predicted_top_pct": 34.052681368921384,
+          "top_match": false
+        },
+        {
+          "season": 2025,
+          "week": 4,
+          "rmse": 2.259626019965445,
+          "rmse_top3": 6.963462415003474,
+          "actual_top": "DET",
+          "actual_top_pct": 29.25851703,
+          "pred_for_actual_top": 21.466514025535893,
+          "predicted_top": "BUF",
+          "predicted_top_pct": 30.11788964891007,
+          "top_match": false
+        },
+        {
+          "season": 2025,
+          "week": 5,
+          "rmse": 3.4639841828672044,
+          "rmse_top3": 7.980685762852296,
+          "actual_top": "ARI",
+          "actual_top_pct": 23.9,
+          "pred_for_actual_top": 12.036710454471168,
+          "predicted_top": "LA",
+          "predicted_top_pct": 22.78815276539884,
+          "top_match": false
+        },
+        {
+          "season": 2025,
+          "week": 6,
+          "rmse": 1.9698574068665375,
+          "rmse_top3": 4.034936167123889,
+          "actual_top": "GB",
+          "actual_top_pct": 43.02908726,
+          "pred_for_actual_top": 36.602680839558985,
+          "predicted_top": "GB",
+          "predicted_top_pct": 36.602680839558985,
+          "top_match": true
+        },
+        {
+          "season": 2025,
+          "week": 7,
+          "rmse": 3.9196938854818084,
+          "rmse_top3": 11.844103079215714,
+          "actual_top": "KC",
+          "actual_top_pct": 44.65534466,
+          "pred_for_actual_top": 55.52777408135023,
+          "predicted_top": "KC",
+          "predicted_top_pct": 55.52777408135023,
+          "top_match": true
+        },
+        {
+          "season": 2025,
+          "week": 8,
+          "rmse": 4.584697902592552,
+          "rmse_top3": 12.034801426876067,
+          "actual_top": "IND",
+          "actual_top_pct": 33.90170512,
+          "pred_for_actual_top": 42.6111925101171,
+          "predicted_top": "IND",
+          "predicted_top_pct": 42.6111925101171,
+          "top_match": true
+        },
+        {
+          "season": 2025,
+          "week": 9,
+          "rmse": 2.7446900257292848,
+          "rmse_top3": 7.498034740670103,
+          "actual_top": "LA",
+          "actual_top_pct": 51.04063429,
+          "pred_for_actual_top": 38.07428236814144,
+          "predicted_top": "LA",
+          "predicted_top_pct": 38.07428236814144,
+          "top_match": true
+        },
+        {
+          "season": 2025,
+          "week": 10,
+          "rmse": 3.79819279962643,
+          "rmse_top3": 10.848424905782213,
+          "actual_top": "CAR",
+          "actual_top_pct": 30.21653543,
+          "pred_for_actual_top": 11.971654346492718,
+          "predicted_top": "DEN",
+          "predicted_top_pct": 19.36444880972673,
+          "top_match": false
+        },
+        {
+          "season": 2025,
+          "week": 11,
+          "rmse": 1.8349081836738668,
+          "rmse_top3": 4.893428066014927,
+          "actual_top": "NE",
+          "actual_top_pct": 44.87179487,
+          "pred_for_actual_top": 39.33084781131645,
+          "predicted_top": "NE",
+          "predicted_top_pct": 39.33084781131645,
+          "top_match": true
+        }
+      ],
+      "top_pick_match_rate": 0.6363636363636364
+    }
+  }
+}

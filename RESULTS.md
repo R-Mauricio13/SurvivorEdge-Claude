@@ -101,6 +101,70 @@ same rows.
 13. **Remaining error.** Top-3 RMSE is 10.3, down from 19.0 for the baseline. The interaction win_prob ×
     season_frac (row 22) points the right way (−0.09) but is within noise on 18 weeks.
 
+## Held-out test results (Stage 4)
+The frozen model is in `results/stage4/frozen_model.json`: the row-27 model, trained on 2010–2022 only, with no
+refit and no tuning after 2023. Each test set is scored separately. Baseline = row 0 trained on the same
+training split. Δ = frozen − baseline; 95% interval from a paired bootstrap over that test set's weeks.
+Run: `python -m src.frozen freeze && python -m src.stage4_test` → `results/stage4/test_results.json`,
+`results/stage4_test_results.md`.
+
+| test set | rows (weeks) | baseline RMSE | frozen RMSE | Δ RMSE [95% CI] | top-3 RMSE (base → frozen) | MAE (base → frozen) | Stage 2 model RMSE (context) | top pick identified |
+|---|---|---|---|---|---|---|---|---|
+| 2024 | 544 (18) | 5.6578 | **3.7107** | −1.9471 [−2.7076, −1.1631] | 16.3276 → 9.2986 | 2.9562 → 1.6658 | 4.0152 | 11 of 18 weeks |
+| 2025 W1–11 | 328 (11) | 6.3446 | **3.3379** | −3.0067 [−3.9736, −2.0971] | 18.2704 → 9.3593 | 3.3581 → 1.4502 | 3.9321 | 7 of 11 weeks |
+
+Context only: equal shares score 7.1517 (2024) and 7.9654 (2025).
+
+### Test notes
+14. **Test RMSE is lower than tuning RMSE (3.97).** This isn't a warning sign. 2023 had the hardest late
+    season (2 of 8 top picks found from Week 11 on), and 2025 covers only Weeks 1–11, where usage effects are
+    small. The order of the models (baseline > Stage 2 > frozen) is the same in all three years.
+15. **The top pick is still under-predicted,** but less: mean error −5.6 (2024) and −3.9 (2025), against
+    −14.8 for the Stage 2 model on 2023.
+16. **The largest misses are popular non-favourites:** 2024 W3 TB (30.1% actual, 9.9% predicted), 2024 W13 TB
+    (23.2% vs 8.5%), 2025 W10 CAR (30.2% vs 12.0%). The model sees only closing odds and earlier shares. Line
+    moves between when entrants picked and closing time, and "save the big favourites" reasoning, aren't in
+    its inputs.
+
+## Recommendation tool backtest (Stage 4b)
+The tool (`src/recommend.py`) is not a model change, so it isn't scored by RMSE. It was checked by a backtest
+(`python -m src.stage4_backtest` → `results/stage4_backtest.md`, `results/stage4/backtest_picks.csv`).
+
+Setup: one entry per strategy, playing every week of 2024 and 2025 W1–11 and continuing after a loss.
+**Tool** = highest expected pot share. **Safest** = highest win probability. Each picks only from its own
+unused teams. Decisions use pre-week information only. They are judged with each pick's expected equity when
+the other entries follow the **actual** Yahoo shares (1.0 = an even share of the pot; game outcomes still
+random), and with the realised result.
+
+| season | pool | strategy | picks won | first loss | mean win prob | mean actual share of pick | mean equity (actual shares) | mean realised |
+|---|---|---|---|---|---|---|---|---|
+| 2024 | 100 | safest | 13 of 18 | W1 | 0.775 | 25.6% | 1.023 | 1.097 |
+| 2024 | 100 | tool | 14 of 18 | W2 | 0.762 | 19.4% | **1.045** | 1.000 |
+| 2025 | 100 | safest | 10 of 11 | W5 | 0.835 | 30.3% | 1.063 | 1.156 |
+| 2025 | 100 | tool | **11 of 11** | none | 0.840 | 30.0% | **1.078** | 1.330 |
+
+Pool 10,000 gives the same picks and near-identical figures (see the report).
+
+Tool minus safest, per week, on equity with actual shares: **+0.022 (s.e. 0.021) in 2024** over 12 weeks
+where the picks differ, and **+0.016 (s.e. 0.011) in 2025** over 4 such weeks.
+
+### Tool notes
+17. **The tool picks better on average, but the sample is small.** It has the higher equity in both seasons,
+    by about one standard error in each. With 29 weeks this is consistent evidence, not proof.
+18. **Realised results are luck-dominated.** In 2024 the safest strategy's realised mean is higher even though
+    its picks were worse beforehand. Both strategies lost in Week 1 or 2 (CIN in W1, BAL in W2). Equity under
+    actual shares is the fairer comparison.
+19. **The tool doesn't just fade the public.** In 2025 its picks had a higher average win probability than
+    "safest" (0.840 vs 0.835). Safest took LA in W5 (its only loss) and was left with LAC in W9, while the tool,
+    having taken DEN in W4 and DET in W5, still had LA for W9. A one-week tool doesn't plan ahead, so this
+    is a side effect, not something it was designed to do.
+20. **Cross-check of the simulation.** For large pools, the Monte Carlo result agrees within simulation noise
+    with the large-pool limit (other entries at their expected counts, game outcomes simulated). The simpler
+    formula p / (1 + (N−1) × E[surviving share]) understates every team's value by 3–7%, because the number of
+    survivors depends on which games go which way and E[1/X] > 1/E[X]. It was dropped as a check.
+21. **Near-ties are flagged.** When the top two picks are within twice the standard error of their paired
+    difference, the tool says so (e.g. 2025 W5 at 100,000 entries: DET vs BUF, +0.001 ± 0.014).
+
 ## Stage 1: data check (no model yet)
 - Built the cleaned splits: train 6,654 rows / 221 weeks, tune 544 / 18, test_2024 544 / 18, test_2025 328 / 11.
 - 36 hard checks passed. See [`results/stage1_data_check.md`](results/stage1_data_check.md) and

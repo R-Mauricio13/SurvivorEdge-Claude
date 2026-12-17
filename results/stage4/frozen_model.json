@@ -1,0 +1,27 @@
+{
+  "model": "softmax[se] ~ win_prob + prior_usage + win_prob_rank",
+  "features": [
+    "win_prob",
+    "prior_usage",
+    "win_prob_rank"
+  ],
+  "loss": "se",
+  "coef_standardized": [
+    1.9241927389227411,
+    -0.7059438103138456,
+    -0.7399015716134713
+  ],
+  "scale": [
+    0.19146972270294615,
+    30.012903917432784,
+    8.814666623882468
+  ],
+  "coef_original_scale": {
+    "coef_win_prob": 10.04959275941508,
+    "coef_prior_usage": -0.023521343094821394,
+    "coef_win_prob_rank": -0.08393982474717547
+  },
+  "converged": true,
+  "trained_on": "data/processed/train.csv",
+  "train_sha256": "f291d509522077dbcdb68943b44f3fcf3f876cd358e958adcee7481a97c09585"
+}
