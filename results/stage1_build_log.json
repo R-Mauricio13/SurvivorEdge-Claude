@@ -1,0 +1,1095 @@
+{
+  "steps": {
+    "reconcile_team_codes": true,
+    "drop_projected_weeks": true,
+    "drop_no_game_rows": true,
+    "require_complete_weeks": true,
+    "sum_band_filter": true,
+    "rescale_to_100": true
+  },
+  "events": [
+    {
+      "step": "reconcile_team_codes",
+      "rows_before": 8293,
+      "rows_after": 8293,
+      "mapping": {
+        "WSH": "WAS",
+        "LAR": "LA"
+      },
+      "rows_recoded": 192
+    },
+    {
+      "step": "drop_projected_weeks",
+      "rows_before": 8350,
+      "rows_after": 8134,
+      "weeks_dropped": [
+        [
+          2025,
+          12
+        ],
+        [
+          2025,
+          13
+        ],
+        [
+          2025,
+          14
+        ],
+        [
+          2025,
+          15
+        ],
+        [
+          2025,
+          16
+        ],
+        [
+          2025,
+          17
+        ],
+        [
+          2025,
+          18
+        ]
+      ],
+      "yahoo_rows_removed": 0
+    },
+    {
+      "step": "drop_no_game_rows",
+      "rows_before": 8294,
+      "rows_after": 8134,
+      "yahoo_rows_without_game": 160,
+      "nonzero_share_rows": 3
+    },
+    {
+      "step": "require_complete_weeks",
+      "rows_before": 8134,
+      "rows_after": 8070,
+      "weeks_dropped": [
+        [
+          2011,
+          15
+        ],
+        [
+          2017,
+          4
+        ]
+      ],
+      "reasons": {
+        "2011-W15": "missing share: CLE",
+        "2017-W4": "missing moneyline: 2017_04_CHI_GB"
+      }
+    },
+    {
+      "step": "sum_band_filter",
+      "rows_before": 8070,
+      "rows_after": 8070,
+      "weeks_dropped": [],
+      "band": [
+        98.0,
+        102.0
+      ],
+      "week_total_min": 98.4,
+      "week_total_max": 101.6
+    },
+    {
+      "step": "rescale_to_100",
+      "rows_before": 8070,
+      "rows_after": 8070
+    }
+  ],
+  "yahoo_rows_without_game": [
+    {
+      "season": 2020,
+      "week": 4,
+      "team": "PIT",
+      "yahoo_pick_pct": 0.0
+    },
+    {
+      "season": 2020,
+      "week": 4,
+      "team": "TEN",
+      "yahoo_pick_pct": 0.0
+    },
+    {
+      "season": 2020,
+      "week": 5,
+      "team": "DEN",
+      "yahoo_pick_pct": 0.0
+    },
+    {
+      "season": 2020,
+      "week": 5,
+      "team": "NE",
+      "yahoo_pick_pct": 1.6
+    },
+    {
+      "season": 2020,
+      "week": 6,
+      "team": "LAC",
+      "yahoo_pick_pct": 0.0
+    },
+    {
+      "season": 2020,
+      "week": 7,
+      "team": "BAL",
+      "yahoo_pick_pct": 0.0
+    },
+    {
+      "season": 2021,
+      "week": 6,
+      "team": "ATL",
+      "yahoo_pick_pct": 0.0
+    },
+    {
+      "season": 2021,
+      "week": 6,
+      "team": "NO",
+      "yahoo_pick_pct": 0.0
+    },
+    {
+      "season": 2021,
+      "week": 6,
+      "team": "NYJ",
+      "yahoo_pick_pct": 0.0
+    },
+    {
+      "season": 2021,
+      "week": 6,
+      "team": "SF",
+      "yahoo_pick_pct": 0.0
+    },
+    {
+      "season": 2021,
+      "week": 7,
+      "team": "BUF",
+      "yahoo_pick_pct": 0.0
+    },
+    {
+      "season": 2021,
+      "week": 7,
+      "team": "DAL",
+      "yahoo_pick_pct": 0.0
+    },
+    {
+      "season": 2021,
+      "week": 7,
+      "team": "JAX",
+      "yahoo_pick_pct": 0.0
+    },
+    {
+      "season": 2021,
+      "week": 7,
+      "team": "LAC",
+      "yahoo_pick_pct": 0.0
+    },
+    {
+      "season": 2021,
+      "week": 7,
+      "team": "MIN",
+      "yahoo_pick_pct": 0.0
+    },
+    {
+      "season": 2021,
+      "week": 7,
+      "team": "PIT",
+      "yahoo_pick_pct": 0.0
+    },
+    {
+      "season": 2021,
+      "week": 8,
+      "team": "BAL",
+      "yahoo_pick_pct": 0.0
+    },
+    {
+      "season": 2021,
+      "week": 8,
+      "team": "LV",
+      "yahoo_pick_pct": 0.0
+    },
+    {
+      "season": 2021,
+      "week": 9,
+      "team": "DET",
+      "yahoo_pick_pct": 0.0
+    },
+    {
+      "season": 2021,
+      "week": 9,
+      "team": "SEA",
+      "yahoo_pick_pct": 0.0
+    },
+    {
+      "season": 2021,
+      "week": 9,
+      "team": "TB",
+      "yahoo_pick_pct": 0.0
+    },
+    {
+      "season": 2021,
+      "week": 9,
+      "team": "WAS",
+      "yahoo_pick_pct": 0.0
+    },
+    {
+      "season": 2021,
+      "week": 10,
+      "team": "CHI",
+      "yahoo_pick_pct": 0.0
+    },
+    {
+      "season": 2021,
+      "week": 10,
+      "team": "CIN",
+      "yahoo_pick_pct": 0.0
+    },
+    {
+      "season": 2021,
+      "week": 10,
+      "team": "HOU",
+      "yahoo_pick_pct": 0.0
+    },
+    {
+      "season": 2021,
+      "week": 10,
+      "team": "NYG",
+      "yahoo_pick_pct": 0.0
+    },
+    {
+      "season": 2021,
+      "week": 11,
+      "team": "DEN",
+      "yahoo_pick_pct": 0.0
+    },
+    {
+      "season": 2021,
+      "week": 11,
+      "team": "LA",
+      "yahoo_pick_pct": 0.0
+    },
+    {
+      "season": 2021,
+      "week": 12,
+      "team": "ARI",
+      "yahoo_pick_pct": 0.0
+    },
+    {
+      "season": 2021,
+      "week": 12,
+      "team": "KC",
+      "yahoo_pick_pct": 0.0
+    },
+    {
+      "season": 2021,
+      "week": 13,
+      "team": "CAR",
+      "yahoo_pick_pct": 0.0
+    },
+    {
+      "season": 2021,
+      "week": 13,
+      "team": "CLE",
+      "yahoo_pick_pct": 0.0
+    },
+    {
+      "season": 2021,
+      "week": 13,
+      "team": "GB",
+      "yahoo_pick_pct": 0.0
+    },
+    {
+      "season": 2021,
+      "week": 13,
+      "team": "TEN",
+      "yahoo_pick_pct": 0.0
+    },
+    {
+      "season": 2021,
+      "week": 14,
+      "team": "IND",
+      "yahoo_pick_pct": 0.0
+    },
+    {
+      "season": 2021,
+      "week": 14,
+      "team": "MIA",
+      "yahoo_pick_pct": 0.0
+    },
+    {
+      "season": 2021,
+      "week": 14,
+      "team": "NE",
+      "yahoo_pick_pct": 0.0
+    },
+    {
+      "season": 2021,
+      "week": 14,
+      "team": "PHI",
+      "yahoo_pick_pct": 0.0
+    },
+    {
+      "season": 2022,
+      "week": 6,
+      "team": "DET",
+      "yahoo_pick_pct": 0.0
+    },
+    {
+      "season": 2022,
+      "week": 6,
+      "team": "HOU",
+      "yahoo_pick_pct": 0.0
+    },
+    {
+      "season": 2022,
+      "week": 6,
+      "team": "LV",
+      "yahoo_pick_pct": 0.0
+    },
+    {
+      "season": 2022,
+      "week": 6,
+      "team": "TEN",
+      "yahoo_pick_pct": 0.0
+    },
+    {
+      "season": 2022,
+      "week": 7,
+      "team": "BUF",
+      "yahoo_pick_pct": 0.0
+    },
+    {
+      "season": 2022,
+      "week": 7,
+      "team": "LA",
+      "yahoo_pick_pct": 0.0
+    },
+    {
+      "season": 2022,
+      "week": 7,
+      "team": "MIN",
+      "yahoo_pick_pct": 0.0
+    },
+    {
+      "season": 2022,
+      "week": 7,
+      "team": "PHI",
+      "yahoo_pick_pct": 0.0
+    },
+    {
+      "season": 2022,
+      "week": 8,
+      "team": "KC",
+      "yahoo_pick_pct": 0.0
+    },
+    {
+      "season": 2022,
+      "week": 8,
+      "team": "LAC",
+      "yahoo_pick_pct": 0.0
+    },
+    {
+      "season": 2022,
+      "week": 9,
+      "team": "CLE",
+      "yahoo_pick_pct": 0.0
+    },
+    {
+      "season": 2022,
+      "week": 9,
+      "team": "DAL",
+      "yahoo_pick_pct": 0.0
+    },
+    {
+      "season": 2022,
+      "week": 9,
+      "team": "DEN",
+      "yahoo_pick_pct": 0.0
+    },
+    {
+      "season": 2022,
+      "week": 9,
+      "team": "NYG",
+      "yahoo_pick_pct": 0.0
+    },
+    {
+      "season": 2022,
+      "week": 9,
+      "team": "PIT",
+      "yahoo_pick_pct": 0.0
+    },
+    {
+      "season": 2022,
+      "week": 9,
+      "team": "SF",
+      "yahoo_pick_pct": 0.0
+    },
+    {
+      "season": 2022,
+      "week": 10,
+      "team": "BAL",
+      "yahoo_pick_pct": 0.0
+    },
+    {
+      "season": 2022,
+      "week": 10,
+      "team": "CIN",
+      "yahoo_pick_pct": 0.0
+    },
+    {
+      "season": 2022,
+      "week": 10,
+      "team": "NE",
+      "yahoo_pick_pct": 0.0
+    },
+    {
+      "season": 2022,
+      "week": 10,
+      "team": "NYJ",
+      "yahoo_pick_pct": 0.0
+    },
+    {
+      "season": 2022,
+      "week": 11,
+      "team": "JAX",
+      "yahoo_pick_pct": 0.0
+    },
+    {
+      "season": 2022,
+      "week": 11,
+      "team": "MIA",
+      "yahoo_pick_pct": 0.0
+    },
+    {
+      "season": 2022,
+      "week": 11,
+      "team": "SEA",
+      "yahoo_pick_pct": 0.0
+    },
+    {
+      "season": 2022,
+      "week": 11,
+      "team": "TB",
+      "yahoo_pick_pct": 0.0
+    },
+    {
+      "season": 2022,
+      "week": 13,
+      "team": "ARI",
+      "yahoo_pick_pct": 0.0
+    },
+    {
+      "season": 2022,
+      "week": 13,
+      "team": "CAR",
+      "yahoo_pick_pct": 0.0
+    },
+    {
+      "season": 2022,
+      "week": 14,
+      "team": "ATL",
+      "yahoo_pick_pct": 0.0
+    },
+    {
+      "season": 2022,
+      "week": 14,
+      "team": "CHI",
+      "yahoo_pick_pct": 0.0
+    },
+    {
+      "season": 2022,
+      "week": 14,
+      "team": "GB",
+      "yahoo_pick_pct": 0.0
+    },
+    {
+      "season": 2022,
+      "week": 14,
+      "team": "IND",
+      "yahoo_pick_pct": 0.0
+    },
+    {
+      "season": 2022,
+      "week": 14,
+      "team": "NO",
+      "yahoo_pick_pct": 0.0
+    },
+    {
+      "season": 2022,
+      "week": 14,
+      "team": "WAS",
+      "yahoo_pick_pct": 0.0
+    },
+    {
+      "season": 2022,
+      "week": 17,
+      "team": "BUF",
+      "yahoo_pick_pct": 0.1
+    },
+    {
+      "season": 2022,
+      "week": 17,
+      "team": "CIN",
+      "yahoo_pick_pct": 0.1
+    },
+    {
+      "season": 2023,
+      "week": 5,
+      "team": "CLE",
+      "yahoo_pick_pct": 0.0
+    },
+    {
+      "season": 2023,
+      "week": 5,
+      "team": "LAC",
+      "yahoo_pick_pct": 0.0
+    },
+    {
+      "season": 2023,
+      "week": 5,
+      "team": "SEA",
+      "yahoo_pick_pct": 0.0
+    },
+    {
+      "season": 2023,
+      "week": 5,
+      "team": "TB",
+      "yahoo_pick_pct": 0.0
+    },
+    {
+      "season": 2023,
+      "week": 6,
+      "team": "GB",
+      "yahoo_pick_pct": 0.0
+    },
+    {
+      "season": 2023,
+      "week": 6,
+      "team": "PIT",
+      "yahoo_pick_pct": 0.0
+    },
+    {
+      "season": 2023,
+      "week": 7,
+      "team": "CAR",
+      "yahoo_pick_pct": 0.0
+    },
+    {
+      "season": 2023,
+      "week": 7,
+      "team": "CIN",
+      "yahoo_pick_pct": 0.0
+    },
+    {
+      "season": 2023,
+      "week": 7,
+      "team": "DAL",
+      "yahoo_pick_pct": 0.0
+    },
+    {
+      "season": 2023,
+      "week": 7,
+      "team": "HOU",
+      "yahoo_pick_pct": 0.0
+    },
+    {
+      "season": 2023,
+      "week": 7,
+      "team": "NYJ",
+      "yahoo_pick_pct": 0.0
+    },
+    {
+      "season": 2023,
+      "week": 7,
+      "team": "TEN",
+      "yahoo_pick_pct": 0.0
+    },
+    {
+      "season": 2023,
+      "week": 9,
+      "team": "DEN",
+      "yahoo_pick_pct": 0.0
+    },
+    {
+      "season": 2023,
+      "week": 9,
+      "team": "DET",
+      "yahoo_pick_pct": 0.0
+    },
+    {
+      "season": 2023,
+      "week": 9,
+      "team": "JAX",
+      "yahoo_pick_pct": 0.0
+    },
+    {
+      "season": 2023,
+      "week": 9,
+      "team": "SF",
+      "yahoo_pick_pct": 0.0
+    },
+    {
+      "season": 2023,
+      "week": 10,
+      "team": "KC",
+      "yahoo_pick_pct": 0.0
+    },
+    {
+      "season": 2023,
+      "week": 10,
+      "team": "LA",
+      "yahoo_pick_pct": 0.0
+    },
+    {
+      "season": 2023,
+      "week": 10,
+      "team": "MIA",
+      "yahoo_pick_pct": 0.0
+    },
+    {
+      "season": 2023,
+      "week": 10,
+      "team": "PHI",
+      "yahoo_pick_pct": 0.0
+    },
+    {
+      "season": 2023,
+      "week": 11,
+      "team": "ATL",
+      "yahoo_pick_pct": 0.0
+    },
+    {
+      "season": 2023,
+      "week": 11,
+      "team": "IND",
+      "yahoo_pick_pct": 0.0
+    },
+    {
+      "season": 2023,
+      "week": 11,
+      "team": "NE",
+      "yahoo_pick_pct": 0.0
+    },
+    {
+      "season": 2023,
+      "week": 11,
+      "team": "NO",
+      "yahoo_pick_pct": 0.0
+    },
+    {
+      "season": 2023,
+      "week": 13,
+      "team": "BAL",
+      "yahoo_pick_pct": 0.0
+    },
+    {
+      "season": 2023,
+      "week": 13,
+      "team": "BUF",
+      "yahoo_pick_pct": 0.0
+    },
+    {
+      "season": 2023,
+      "week": 13,
+      "team": "CHI",
+      "yahoo_pick_pct": 0.0
+    },
+    {
+      "season": 2023,
+      "week": 13,
+      "team": "LV",
+      "yahoo_pick_pct": 0.0
+    },
+    {
+      "season": 2023,
+      "week": 13,
+      "team": "MIN",
+      "yahoo_pick_pct": 0.0
+    },
+    {
+      "season": 2023,
+      "week": 13,
+      "team": "NYG",
+      "yahoo_pick_pct": 0.0
+    },
+    {
+      "season": 2023,
+      "week": 14,
+      "team": "ARI",
+      "yahoo_pick_pct": 0.0
+    },
+    {
+      "season": 2023,
+      "week": 14,
+      "team": "WAS",
+      "yahoo_pick_pct": 0.0
+    },
+    {
+      "season": 2024,
+      "week": 5,
+      "team": "DET",
+      "yahoo_pick_pct": 0.0
+    },
+    {
+      "season": 2024,
+      "week": 5,
+      "team": "LAC",
+      "yahoo_pick_pct": 0.0
+    },
+    {
+      "season": 2024,
+      "week": 5,
+      "team": "PHI",
+      "yahoo_pick_pct": 0.0
+    },
+    {
+      "season": 2024,
+      "week": 5,
+      "team": "TEN",
+      "yahoo_pick_pct": 0.0
+    },
+    {
+      "season": 2024,
+      "week": 6,
+      "team": "KC",
+      "yahoo_pick_pct": 0.0
+    },
+    {
+      "season": 2024,
+      "week": 6,
+      "team": "LA",
+      "yahoo_pick_pct": 0.0
+    },
+    {
+      "season": 2024,
+      "week": 6,
+      "team": "MIA",
+      "yahoo_pick_pct": 0.0
+    },
+    {
+      "season": 2024,
+      "week": 6,
+      "team": "MIN",
+      "yahoo_pick_pct": 0.0
+    },
+    {
+      "season": 2024,
+      "week": 7,
+      "team": "CHI",
+      "yahoo_pick_pct": 0.0
+    },
+    {
+      "season": 2024,
+      "week": 7,
+      "team": "DAL",
+      "yahoo_pick_pct": 0.0
+    },
+    {
+      "season": 2024,
+      "week": 9,
+      "team": "PIT",
+      "yahoo_pick_pct": 0.0
+    },
+    {
+      "season": 2024,
+      "week": 9,
+      "team": "SF",
+      "yahoo_pick_pct": 0.0
+    },
+    {
+      "season": 2024,
+      "week": 10,
+      "team": "CLE",
+      "yahoo_pick_pct": 0.0
+    },
+    {
+      "season": 2024,
+      "week": 10,
+      "team": "GB",
+      "yahoo_pick_pct": 0.0
+    },
+    {
+      "season": 2024,
+      "week": 10,
+      "team": "LV",
+      "yahoo_pick_pct": 0.0
+    },
+    {
+      "season": 2024,
+      "week": 10,
+      "team": "SEA",
+      "yahoo_pick_pct": 0.0
+    },
+    {
+      "season": 2024,
+      "week": 11,
+      "team": "ARI",
+      "yahoo_pick_pct": 0.0
+    },
+    {
+      "season": 2024,
+      "week": 11,
+      "team": "CAR",
+      "yahoo_pick_pct": 0.0
+    },
+    {
+      "season": 2024,
+      "week": 11,
+      "team": "NYG",
+      "yahoo_pick_pct": 0.0
+    },
+    {
+      "season": 2024,
+      "week": 11,
+      "team": "TB",
+      "yahoo_pick_pct": 0.0
+    },
+    {
+      "season": 2024,
+      "week": 12,
+      "team": "ATL",
+      "yahoo_pick_pct": 0.0
+    },
+    {
+      "season": 2024,
+      "week": 12,
+      "team": "BUF",
+      "yahoo_pick_pct": 0.0
+    },
+    {
+      "season": 2024,
+      "week": 12,
+      "team": "CIN",
+      "yahoo_pick_pct": 0.0
+    },
+    {
+      "season": 2024,
+      "week": 12,
+      "team": "JAX",
+      "yahoo_pick_pct": 0.0
+    },
+    {
+      "season": 2024,
+      "week": 12,
+      "team": "NO",
+      "yahoo_pick_pct": 0.0
+    },
+    {
+      "season": 2024,
+      "week": 12,
+      "team": "NYJ",
+      "yahoo_pick_pct": 0.0
+    },
+    {
+      "season": 2024,
+      "week": 14,
+      "team": "BAL",
+      "yahoo_pick_pct": 0.0
+    },
+    {
+      "season": 2024,
+      "week": 14,
+      "team": "DEN",
+      "yahoo_pick_pct": 0.0
+    },
+    {
+      "season": 2024,
+      "week": 14,
+      "team": "HOU",
+      "yahoo_pick_pct": 0.0
+    },
+    {
+      "season": 2024,
+      "week": 14,
+      "team": "IND",
+      "yahoo_pick_pct": 0.0
+    },
+    {
+      "season": 2024,
+      "week": 14,
+      "team": "NE",
+      "yahoo_pick_pct": 0.0
+    },
+    {
+      "season": 2024,
+      "week": 14,
+      "team": "WAS",
+      "yahoo_pick_pct": 0.0
+    },
+    {
+      "season": 2025,
+      "week": 5,
+      "team": "ATL",
+      "yahoo_pick_pct": 0.0
+    },
+    {
+      "season": 2025,
+      "week": 5,
+      "team": "CHI",
+      "yahoo_pick_pct": 0.0
+    },
+    {
+      "season": 2025,
+      "week": 5,
+      "team": "GB",
+      "yahoo_pick_pct": 0.0
+    },
+    {
+      "season": 2025,
+      "week": 5,
+      "team": "PIT",
+      "yahoo_pick_pct": 0.0
+    },
+    {
+      "season": 2025,
+      "week": 6,
+      "team": "HOU",
+      "yahoo_pick_pct": 0.0
+    },
+    {
+      "season": 2025,
+      "week": 6,
+      "team": "MIN",
+      "yahoo_pick_pct": 0.0
+    },
+    {
+      "season": 2025,
+      "week": 7,
+      "team": "BAL",
+      "yahoo_pick_pct": 0.0
+    },
+    {
+      "season": 2025,
+      "week": 7,
+      "team": "BUF",
+      "yahoo_pick_pct": 0.0
+    },
+    {
+      "season": 2025,
+      "week": 8,
+      "team": "ARI",
+      "yahoo_pick_pct": 0.0
+    },
+    {
+      "season": 2025,
+      "week": 8,
+      "team": "DET",
+      "yahoo_pick_pct": 0.0
+    },
+    {
+      "season": 2025,
+      "week": 8,
+      "team": "JAX",
+      "yahoo_pick_pct": 0.0
+    },
+    {
+      "season": 2025,
+      "week": 8,
+      "team": "LA",
+      "yahoo_pick_pct": 0.0
+    },
+    {
+      "season": 2025,
+      "week": 8,
+      "team": "LV",
+      "yahoo_pick_pct": 0.0
+    },
+    {
+      "season": 2025,
+      "week": 8,
+      "team": "SEA",
+      "yahoo_pick_pct": 0.0
+    },
+    {
+      "season": 2025,
+      "week": 9,
+      "team": "CLE",
+      "yahoo_pick_pct": 0.0
+    },
+    {
+      "season": 2025,
+      "week": 9,
+      "team": "NYJ",
+      "yahoo_pick_pct": 0.0
+    },
+    {
+      "season": 2025,
+      "week": 9,
+      "team": "PHI",
+      "yahoo_pick_pct": 0.0
+    },
+    {
+      "season": 2025,
+      "week": 9,
+      "team": "TB",
+      "yahoo_pick_pct": 0.0
+    },
+    {
+      "season": 2025,
+      "week": 10,
+      "team": "CIN",
+      "yahoo_pick_pct": 0.0
+    },
+    {
+      "season": 2025,
+      "week": 10,
+      "team": "DAL",
+      "yahoo_pick_pct": 0.0
+    },
+    {
+      "season": 2025,
+      "week": 10,
+      "team": "KC",
+      "yahoo_pick_pct": 0.0
+    },
+    {
+      "season": 2025,
+      "week": 10,
+      "team": "TEN",
+      "yahoo_pick_pct": 0.0
+    },
+    {
+      "season": 2025,
+      "week": 11,
+      "team": "IND",
+      "yahoo_pick_pct": 0.0
+    },
+    {
+      "season": 2025,
+      "week": 11,
+      "team": "NO",
+      "yahoo_pick_pct": 0.0
+    }
+  ],
+  "final_rows": 8070,
+  "final_weeks": 268,
+  "splits": {
+    "train": {
+      "file": "data/processed/train.csv",
+      "rows": 6654,
+      "weeks": 221,
+      "sha256": "f291d509522077dbcdb68943b44f3fcf3f876cd358e958adcee7481a97c09585"
+    },
+    "tune": {
+      "file": "data/processed/tune.csv",
+      "rows": 544,
+      "weeks": 18,
+      "sha256": "068a7d7f32b2efeeabc3c0e6f5f7494820d7efa066436f25f2079a38fc4f1c95"
+    },
+    "test_2024": {
+      "file": "data/processed/test_2024.csv",
+      "rows": 544,
+      "weeks": 18,
+      "sha256": "b1fd345dabb6878bc00d239bb2c6389244a8d11db84eaab5b513cd239b68ff2d"
+    },
+    "test_2025": {
+      "file": "data/processed/test_2025.csv",
+      "rows": 328,
+      "weeks": 11,
+      "sha256": "0dbe1702d65b8a6208b06cdb05dc2ab04bcf6749c99e5cbe3407b8aa29ef30f4"
+    }
+  },
+  "raw_sha256": {
+    "nflverse_regular_season_2010_2025.csv": "2183baf57f2170e341517043ebbfd4a823cbad2d980757888dba328db0ccb89a",
+    "yahoo_reported_pick_shares_2010_2025.csv": "70819f14b0eecaa637bc67d25361243e7bdf5c2780dc5f3b14a839448711b379"
+  }
+}

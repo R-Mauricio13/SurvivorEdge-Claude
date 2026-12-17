@@ -1,0 +1,2 @@
+# Keep data files byte-identical across OSes so the SHA-256 checks hold.
+*.csv -text
