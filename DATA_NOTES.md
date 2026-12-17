@@ -66,3 +66,18 @@ python -m src.check_data      # 36 hard checks; writes results/stage1_data_check
 ```
 `results/stage1_build_log.json` records the SHA-256 of both raw files and all four split files. The tuning
 and test files must not change after Stage 1. `check_data` fails if a hash no longer matches.
+
+## Derived features (Stage 2, `src/features.py`)
+All are computed from information published before the week's games. The split files themselves are never changed.
+| feature | definition | source |
+|---|---|---|
+| `win_prob` | team implied prob ÷ (team + opponent implied prob), from closing moneylines | split columns |
+| `logit_win_prob` | log(p / (1 − p)), p clipped to [1e-4, 1 − 1e-4] | derived |
+| `win_prob_rank`, `win_prob_gap` | rank of win_prob in the week (1 = biggest favourite); week's max win_prob − own | derived |
+| `prior_usage` | sum of the team's raw Yahoo shares in earlier weeks of the same season (codes mapped; weeks dropped from the splits still count) | raw Yahoo |
+| `season_frac` | week ÷ last regular-season week of that season (17 or 18, known from the schedule) | raw nflverse |
+| `is_home`, `is_neutral`, `is_div_game`, `is_thursday`, `is_monday` | from `side`, `location`, `div_game`, `weekday` | raw nflverse via `game_id` |
+| `win_pct_prior` | win % in earlier weeks of the season (tie = 0.5; 0.5 before Week 1) | raw nflverse scores |
+
+For the 2026 test set, `prior_usage` needs the 2026 Weeks 1..w−1 Yahoo shares. These are published weekly, and
+the 2026 file will contain them. `win_pct_prior` needs 2026 results for earlier weeks.

@@ -21,11 +21,13 @@ Locally (Python 3.10+):
 pip install -r requirements.txt
 python -m src.build_dataset
 python -m src.check_data
+python -m src.stage2_cleaning   # baseline + cleaning-step measurements
+python -m src.stage2_features   # transformations, features, forward selection
 ```
 In Google Colab: open `notebooks/run_pipeline.ipynb` and run all cells.
 
 ## Status
 - [x] Stage 1: data check, cleaned splits
-- [ ] Stage 2: data preparation
+- [x] Stage 2: data preparation (pending review)
 - [ ] Stage 3: modeling
 - [ ] Stage 4: testing and recommendation tool

@@ -14,12 +14,7 @@ import pandas as pd
 
 from . import config
 from .build_dataset import sha256
-
-
-def implied_prob(ml: pd.Series) -> pd.Series:
-    """American moneyline -> implied probability (vig included)."""
-    ml = ml.astype(float)
-    return np.where(ml < 0, -ml / (-ml + 100.0), 100.0 / (ml + 100.0))
+from .features import implied_prob
 
 
 def load_splits() -> dict[str, pd.DataFrame]:

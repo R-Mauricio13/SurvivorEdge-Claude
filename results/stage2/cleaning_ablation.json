@@ -1,0 +1,146 @@
+{
+  "eval_rows": "data/processed/tune.csv (2023)",
+  "model": "baseline_ols_win_prob",
+  "baseline_clean": {
+    "rmse": 6.521106705406171,
+    "rmse_top3": 18.953610414604288,
+    "mae": 3.3722703890255112,
+    "n_rows": 544,
+    "n_weeks": 18,
+    "train_rows": 6654,
+    "train_weeks": 221,
+    "params": {
+      "intercept": -8.21950724068792,
+      "coef_win_prob": 23.08163546121781
+    }
+  },
+  "equal_share_reference": {
+    "rmse": 7.9382812947610155,
+    "rmse_top3": 23.26031888224982,
+    "mae": 4.69054547717612,
+    "n_rows": 544,
+    "n_weeks": 18
+  },
+  "ablations": [
+    {
+      "rmse": 6.5112944229654035,
+      "rmse_top3": 18.916303989981312,
+      "mae": 3.363804836965746,
+      "n_rows": 544,
+      "n_weeks": 18,
+      "train_rows": 3236,
+      "train_weeks": 108,
+      "params": {
+        "intercept": -8.441051598162389,
+        "coef_win_prob": 23.55701048927904
+      },
+      "delta_rmse_ci95": [
+        0.007489898129494588,
+        0.012024295425592356
+      ],
+      "step_undone": "reconcile_team_codes",
+      "what": "Yahoo WSH/LAR rows left unmapped, so they don't join to WAS/LA games",
+      "train_identical_to_clean": false
+    },
+    {
+      "rmse": 6.521106705405944,
+      "rmse_top3": 18.95361041460343,
+      "mae": 3.372270389025314,
+      "n_rows": 544,
+      "n_weeks": 18,
+      "train_rows": 6654,
+      "train_weeks": 221,
+      "params": {
+        "intercept": -8.219507240716528,
+        "coef_win_prob": 23.081635461294795
+      },
+      "delta_rmse_ci95": [
+        1.7492673975993965e-13,
+        2.7624569298723133e-13
+      ],
+      "step_undone": "drop_projected_weeks",
+      "what": "2025 W12-18 kept (no rows there; training seasons untouched)",
+      "train_identical_to_clean": true
+    },
+    {
+      "rmse": 6.521105926648871,
+      "rmse_top3": 18.95360746529761,
+      "mae": 3.3722697146667664,
+      "n_rows": 544,
+      "n_weeks": 18,
+      "train_rows": 6654,
+      "train_weeks": 221,
+      "params": {
+        "intercept": -8.218851919581478,
+        "coef_win_prob": 23.07978373089719
+      },
+      "delta_rmse_ci95": [
+        5.958033885811176e-07,
+        9.533770091385563e-07
+      ],
+      "step_undone": "drop_no_game_rows",
+      "what": "bye/postponed/cancelled teams' shares kept in the weekly total before rescaling",
+      "train_identical_to_clean": false
+    },
+    {
+      "rmse": 6.521691769407402,
+      "rmse_top3": 18.955825654364418,
+      "mae": 3.3727769046708183,
+      "n_rows": 544,
+      "n_weeks": 18,
+      "train_rows": 6685,
+      "train_weeks": 222,
+      "params": {
+        "intercept": -8.206091905157642,
+        "coef_win_prob": 23.052587348547778
+      },
+      "delta_rmse_ci95": [
+        -0.0007162104152153903,
+        -0.00044767535655807503
+      ],
+      "step_undone": "require_complete_weeks",
+      "what": "only the incomplete rows dropped; the rest of their week kept",
+      "train_identical_to_clean": false
+    },
+    {
+      "rmse": 6.521106705405944,
+      "rmse_top3": 18.95361041460343,
+      "mae": 3.372270389025314,
+      "n_rows": 544,
+      "n_weeks": 18,
+      "train_rows": 6654,
+      "train_weeks": 221,
+      "params": {
+        "intercept": -8.219507240716528,
+        "coef_win_prob": 23.081635461294795
+      },
+      "delta_rmse_ci95": [
+        1.7492673975993965e-13,
+        2.7624569298723133e-13
+      ],
+      "step_undone": "sum_band_filter",
+      "what": "weeks outside 98-102% kept",
+      "train_identical_to_clean": true
+    },
+    {
+      "rmse": 6.52112208436207,
+      "rmse_top3": 18.953668657355827,
+      "mae": 3.3722837062270488,
+      "n_rows": 544,
+      "n_weeks": 18,
+      "train_rows": 6654,
+      "train_weeks": 221,
+      "params": {
+        "intercept": -8.222536499263576,
+        "coef_win_prob": 23.090369061045937
+      },
+      "delta_rmse_ci95": [
+        -1.882732839495471e-05,
+        -1.1766012804481644e-05
+      ],
+      "step_undone": "rescale_to_100",
+      "what": "target is the raw reported share (week totals 98.4-101.6)",
+      "train_identical_to_clean": false
+    }
+  ]
+}
