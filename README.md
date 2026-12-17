@@ -23,11 +23,12 @@ python -m src.build_dataset
 python -m src.check_data
 python -m src.stage2_cleaning   # baseline + cleaning-step measurements
 python -m src.stage2_features   # transformations, features, forward selection
+python -m src.stage3_models     # softmax, re-selection, availability, trees
 ```
 In Google Colab: open `notebooks/run_pipeline.ipynb` and run all cells.
 
 ## Status
 - [x] Stage 1: data check, cleaned splits
-- [x] Stage 2: data preparation (pending review)
-- [ ] Stage 3: modeling
+- [x] Stage 2: data preparation
+- [x] Stage 3: modeling (pending review)
 - [ ] Stage 4: testing and recommendation tool

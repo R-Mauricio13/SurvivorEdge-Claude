@@ -1,6 +1,10 @@
 {
   "eval_rows": "data/processed/tune.csv (2023)",
   "leakage_test": {
+    "features": [
+      "prior_usage",
+      "win_pct_prior"
+    ],
     "perturbed_week": "2023-W10",
     "weeks_up_to_it_unchanged": true,
     "next_week_changed": true

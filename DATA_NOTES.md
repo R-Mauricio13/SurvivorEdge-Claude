@@ -78,6 +78,9 @@ All are computed from information published before the week's games. The split f
 | `season_frac` | week ÷ last regular-season week of that season (17 or 18, known from the schedule) | raw nflverse |
 | `is_home`, `is_neutral`, `is_div_game`, `is_thursday`, `is_monday` | from `side`, `location`, `div_game`, `weekday` | raw nflverse via `game_id` |
 | `win_pct_prior` | win % in earlier weeks of the season (tie = 0.5; 0.5 before Week 1) | raw nflverse scores |
+| `used_frac`, `log_avail` (Stage 3) | estimated share of still-alive entries that already used the team: recursion over earlier weeks where entries on losing or tied teams are eliminated; capped where Yahoo's shares contradict it (307 team-weeks); log(max(1 − used, 0.001)) | raw Yahoo + raw nflverse scores |
+| `log_avail_noelim` (Stage 3) | log(max(1 − prior_usage/100, 0.001)) | derived |
+| `wp_x_season`, `wp_x_usage`, `usage_x_season` (Stage 3) | products of the named features | derived |
 
 For the 2026 test set, `prior_usage` needs the 2026 Weeks 1..w−1 Yahoo shares. These are published weekly, and
 the 2026 file will contain them. `win_pct_prior` needs 2026 results for earlier weeks.

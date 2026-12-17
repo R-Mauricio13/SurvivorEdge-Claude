@@ -34,6 +34,15 @@ but negligible", not "important".
 | 16 | 2 | Round 3: add F2 to T1 + F1 (best of 5) | 5.0302 | 4.8493 | −0.1809 [−0.2157, −0.1428] | 13.6078 → 13.1655 | 2.3006 → 2.2295 | yes | same |
 | 17 | 2 | Round 4: best remaining is T3 | 4.8493 | 4.8275 | −0.0218 [−0.1283, +0.0988] | 13.1655 → 13.1817 | 2.2295 → 2.2498 | no (interval includes 0; selection stops) | same |
 | 18 | 2 | **Selected Stage 2 data prep**: `log(share + 0.05) ~ win_prob + prior_usage + season_frac` (c re-checked: 0.1 → 4.9221, 0.5 → 5.3925) | 6.5211 | **4.8493** | **−1.6718** | 18.9536 → 13.1655 | 3.3723 → 2.2295 | yes (new reference for Stage 3) | `results/stage2/selected_tune_predictions.csv` |
+| 19 | 3 | M1: within-week softmax, **cross-entropy** fit, `win_prob + prior_usage` (season_frac drops out: same for every team in a week) | 4.8493 | 4.4065 | −0.4429 [−1.0130, +0.0392] | 13.1655 → 11.5744 | 2.2295 → 1.8470 | no (interval includes 0; squared-error fit is better) | `results/stage3/model_measurements.json` |
+| 20 | 3 | M1: within-week softmax, **squared-error** fit, `win_prob + prior_usage` | 4.8493 | 4.1557 | −0.6936 [−1.2144, −0.2479] | 13.1655 → 10.9743 | 2.2295 → 1.7863 | yes | same |
+| 21 | 3 | M2 round 1: add rank of win_prob in the week (best of 7 candidates) | 4.1557 | 3.9734 | −0.1822 [−0.3358, −0.0475] | 10.9743 → 10.3309 | 1.7863 → 1.7111 | yes | same |
+| 22 | 3 | M2 round 2: add win_prob × season_frac (best of 6) | 3.9734 | 3.8865 | −0.0870 [−0.1973, +0.0279] | 10.3309 → 10.2092 | 1.7111 → 1.7040 | no (interval includes 0; selection stops) | same |
+| 23 | 3 | M3: replace prior_usage with log(1 − used share of alive entries), elimination-adjusted | 3.9734 | 4.4677 | +0.4942 [−0.2213, +1.3156] | 10.3309 → 12.7961 | 1.7111 → 1.8450 | no | same |
+| 24 | 3 | M3: replace prior_usage with log(1 − cumulative share), no elimination | 3.9734 | 4.1932 | +0.2198 [−0.0289, +0.5182] | 10.3309 → 11.4652 | 1.7111 → 1.7990 | no | same |
+| 25 | 3 | M3: add elimination-adjusted log availability alongside prior_usage | 3.9734 | 3.9680 | −0.0054 [−0.0895, +0.0695] | 10.3309 → 10.5156 | 1.7111 → 1.6784 | no (interval includes 0) | same |
+| 26 | 3 | M4: gradient-boosted trees on 15 features, best of 16 settings chosen on 2023 | 3.9734 | 4.2419 | +0.2684 [−0.1400, +0.6613] | 10.3309 → 11.4706 | 1.7111 → 1.8158 | no | same |
+| 27 | 3 | **Selected Stage 3 model**: softmax (squared-error fit) `win_prob + prior_usage + win_prob_rank`. Coefficients 10.05, −0.0235, −0.0839 | 4.8493 | **3.9734** | **−0.8759** | 13.1655 → 10.3309 | 2.2295 → 1.7111 | yes (frozen candidate for Stage 4) | `results/stage3/selected_tune_predictions.csv` |
 
 Context only, not a baseline: equal shares (100/n) score RMSE 7.9383, top-3 RMSE 23.2603, MAE 4.6905 on the
 same rows.
@@ -70,6 +79,27 @@ same rows.
    stronger team, so it is picked more). That holds for the bulk, but adding it raises 2023 RMSE by 0.39. This
    mismatch between the fitting loss and the RMSE target is the main lead for Stage 3.
 8. **Top-3 RMSE is still 13.2.** Better than 19.0, but the most-picked teams are still the main error source.
+9. **Softmax: squared error beats cross-entropy.** Both use the same form. Fitting the loss that is scored
+   gives −0.25 more. The interval excludes 0 only for the squared-error fit.
+10. **Rank in week replaces the gap feature.** In a softmax, "gap to the week's top favourite" equals
+    −win_prob plus a constant for the week, so it is redundant. The first run included it and gave identical
+    predictions with split coefficients (5.19 and −4.86, summing to the 10.05 above). It was removed so the
+    coefficients can be read directly. The rank coefficient is −0.084 per place, beyond what win probability
+    explains.
+11. **Why the availability feature (M3) failed.** On training data its coefficient is 0.97, close to the
+    theoretical 1 (share proportional to entrants who still have the team). But Yahoo's population is not a
+    closed pool with strict elimination. In 307 team-weeks more entrants picked a team than the model thinks
+    still had it, so it had to be capped. In 2023, DAL drew 14.4% in Week 18 after 99.9 points of cumulative
+    share, and BUF drew 14.3% in Week 17 after 106.5. A log(1 − used) term sends those teams' predictions to
+    near zero, and that costs a lot of squared error. The linear prior_usage penalty degrades more gently and
+    wins. This suggests Yahoo's figures mix pools with different rules (re-entry, strikes, late joins), which
+    is a property of the data source.
+12. **Trees (M4) lose.** The best of the 16 settings (4.24) sat at the grid edge. A one-off check of more
+    regularised settings reached 4.21 at best, still well behind 3.97. These extra settings are not logged
+    as choices. Trees predict each team separately and only see the competition between teams through the
+    rank and gap features. The softmax builds that competition into its form.
+13. **Remaining error.** Top-3 RMSE is 10.3, down from 19.0 for the baseline. The interaction win_prob ×
+    season_frac (row 22) points the right way (−0.09) but is within noise on 18 weeks.
 
 ## Stage 1: data check (no model yet)
 - Built the cleaned splits: train 6,654 rows / 221 weeks, tune 544 / 18, test_2024 544 / 18, test_2025 328 / 11.

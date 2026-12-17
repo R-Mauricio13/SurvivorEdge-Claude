@@ -61,8 +61,9 @@ def evaluate(spec: Spec, train, tune, ref_pred=None) -> dict:
     return res
 
 
-def leakage_test(tune, games, picks) -> dict:
+def leakage_test(tune, games, picks, cols=None) -> dict:
     """Scramble 2023 Week 10 (scores and Yahoo shares) and confirm features for Weeks <= 10 don't move."""
+    cols = cols or HISTORY_FEATURES
     s, w = 2023, 10
     g2, p2 = games.copy(), picks.copy()
     gm = (g2.season == s) & (g2.week == w)
@@ -71,11 +72,11 @@ def leakage_test(tune, games, picks) -> dict:
     p2.loc[pm, "yahoo_pick_pct"] = p2.loc[pm, "yahoo_pick_pct"].to_numpy()[::-1]
     a, b = add_features(tune, games, picks), add_features(tune, g2, p2)
     upto, after = tune.week <= w, tune.week == w + 1
-    unchanged = bool(np.allclose(a.loc[upto, HISTORY_FEATURES], b.loc[upto, HISTORY_FEATURES]))
-    moved = bool(not np.allclose(a.loc[after, HISTORY_FEATURES], b.loc[after, HISTORY_FEATURES]))
+    unchanged = bool(np.allclose(a.loc[upto, cols], b.loc[upto, cols]))
+    moved = bool(all(not np.allclose(a.loc[after, c], b.loc[after, c]) for c in cols))
     if not (unchanged and moved):
         raise AssertionError("history features leak current-week data or ignore history")
-    return {"perturbed_week": f"{s}-W{w}", "weeks_up_to_it_unchanged": unchanged, "next_week_changed": moved}
+    return {"features": list(cols), "perturbed_week": f"{s}-W{w}", "weeks_up_to_it_unchanged": unchanged, "next_week_changed": moved}
 
 
 def strip(r: dict) -> dict:
